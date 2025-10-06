@@ -1,0 +1,35 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <a href="/add">Add PRODUCT </a>
+    <table border="1">
+        <tr>
+            <th>PRODUCT NAME</th>
+            <th>CATEGORY</th>
+            <th>PRICE</th>
+            <th>ACTION</th>
+            
+        </tr>
+        <% view.forEach(r => { %>
+            <tr>
+                <td><%= r.productname %></td>
+                <td><%= r.category %></td>
+                 <td><%= r.price %></td>
+
+                <td>
+                    <a href="">Edit</a>
+                 
+ <a href="/delete/<%= r._id %>" onclick="return confirm('Are you sure you want to delete this record?')">Delete</a>
+                 
+                </td> 
+                 
+            </tr>
+        <% }) %>
+    </table>
+</body>
+</html>
